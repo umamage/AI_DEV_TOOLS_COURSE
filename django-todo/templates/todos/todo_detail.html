@@ -1,0 +1,16 @@
+{% extends 'todos/base.html' %}
+{% block content %}
+<div class="container">
+    <h1>{{ todo.title }}</h1>
+    <p><strong>Description:</strong> {{ todo.description }}</p>
+    <p><strong>Due Date:</strong> {{ todo.due_date }}</p>
+    <p><strong>Status:</strong> {{ todo.resolved|yesno:"Resolved,Not Resolved" }}</p>
+
+    <a href="{% url 'todo_edit' todo.id %}">Edit</a>
+    <form action="{% url 'todo_delete' todo.id %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+    </form>
+    <a href="{% url 'todo_list' %}">Back to TODO List</a>
+</div>
+{% endblock %}
